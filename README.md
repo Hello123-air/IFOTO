@@ -1,2 +1,1 @@
-# ifoto
-IFOTO - Smart Farming Rwanda by The team of three students and one teacher . Scan crops, animals &amp; soil, get live advice, weather, vets &amp; progress from real photo analysis.
+IFOTO - Intelligent Farm Observation, Treatment and Outlook. AI farm assistant inspired by How to Live on the Earth . Scan plant, animal & soil photos, get treatment advice, checks every action for Eco impact, and warns with alerts & GPS map. Farming that works WITH nature.AI diagnoses crops, livestock , fertilizer,  Agroforestry, mulching, crop rotation, biodiversity protection.
