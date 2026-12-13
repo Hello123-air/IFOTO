@@ -1,0 +1,9 @@
+{
+  "name": "IFOTO - Intelligent Farm Observation, Treatment and Outlook",
+  "short_name": "IFOTO",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0F3D2E",
+  "theme_color": "#0F3D2E",
+  "icons": [{"src": "icon.png","sizes": "512x512","type": "image/png"}]
+}
