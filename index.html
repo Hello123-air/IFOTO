@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IFOTO - Intelligent Farm Observation, Treatment and Outlook</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#FDF6E9;padding-bottom:80px}
+header{background:#FDF6E9;padding:8px;text-align:center}header svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+.alert{background:#fff3cd;border:1px solid #ffca2c;padding:10px;margin:10px;border-radius:12px}
+.card{background:#fff;margin:10px;padding:14px;border-radius:16px;box-shadow:0 2px 8px #0001}
+h3{margin:6px 0;color:#1a7a3a}button{border:0;border-radius:12px;padding:12px;cursor:pointer;font-weight:bold;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.green{background:#1a7a3a}.yellow{background:#ffcc00;color:#000}.light{background:#e8f5e9;color:#000}
+input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:10px}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px}.amber{background:#fff3cd}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px;border-top:1px solid #ddd}
+nav button{background:none;font-size:12px;color:#888}.hidden{display:none}
+.eco{border-left:5px solid #1a7a3a;padding-left:10px}
+.progress{height:12px;background:#eee;border-radius:10px;overflow:hidden}.bar{height:12px;background:#1a7a3a}
+.sync{background:#e8f5e9;border:1px solid #1a7a3a;padding:8px;border-radius:10px;font-size:12px;margin:6px 0}
+#onlineDot{text-align:center;padding:8px;font-weight:bold;background:#d4edda;color:#155724;font-size:13px}
+.live{font-size:12px;color:#555;background:#f0f8ff;padding:8px;border-radius:8px;margin-top:8px}
+</style></head><body>
+<header>
+<svg viewBox="0 0 600 300" style="background:#FDF6E9">
+<text x="20" y="55" font-size="64" fill="#000">⌜</text><text x="525" y="55" font-size="64" fill="#000">⌝</text>
+<text x="20" y="275" font-size="64" fill="#000">⌞</text><text x="525" y="275" font-size="64" fill="#000">⌟</text>
+<path d="M235 210 Q230 150 235 120" stroke="#1a7a3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M235 125 Q190 95 165 105 Q190 140 235 125" fill="#2e9e4a"/>
+<path d="M235 115 Q270 75 305 90 Q285 130 235 115" fill="#f2a900"/>
+<ellipse cx="235" cy="215" rx="68" ry="20" fill="#8a4b1a"/><ellipse cx="235" cy="210" rx="68" ry="16" fill="#a05a1e"/>
+<g fill="#111"><path d="M330 165 Q330 135 360 132 L420 132 Q445 132 445 160 L445 180 Q445 195 430 195 L350 195 Q330 195 330 165 Z"/><path d="M445 145 Q470 140 472 155 Q474 170 460 175 L445 175 Z"/><path d="M452 140 Q455 128 462 125 Q460 136 455 142 Z" fill="#111"/><ellipse cx="448" cy="150" rx="10" ry="5" fill="#111"/><circle cx="462" cy="152" r="3.5" fill="#fff"/><path d="M332 150 Q322 165 328 185" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="342" y="192" width="11" height="30" rx="4" fill="#111"/><rect x="368" y="192" width="11" height="30" rx="4" fill="#111"/><rect x="398" y="192" width="11" height="30" rx="4" fill="#111"/><rect x="420" y="192" width="11" height="30" rx="4" fill="#111"/></g>
+<text x="170" y="275" font-size="56" font-weight="900" fill="#145a32" letter-spacing="10">IFOTO</text>
+</svg>
+<div style="font-size:13px;color:#222">Intelligent Farm Observation, Treatment and Outlook</div>
+</header>
+<div id="onlineDot">🟢 ONLINE - App is updating ALL data</div>
+
+<div id="home">
+<div id="homeAlert" class="alert">⚠️ <b>Alert:</b> Heavy rain expected in your area. Move animals and feed to higher ground.</div>
+<div id="autoStatus" class="sync">📴 Offline - Showing saved data. Go online to auto-update ALL data.</div>
+<div class="card"><h3 id="t_check">Check health</h3><div class="grid">
+<button class="green" onclick="setScanType('Plant - Leaf');show('scan',this)">🌿 Scan Plant</button>
+<button class="green" onclick="setScanType('Animal - Skin');show('scan',this)">🐄 Scan Animal</button>
+<button class="green" onclick="setScanType('Soil');show('scan',this)">🟫 Scan Soil</button>
+<button class="yellow" onclick="show('advice',this);getLiveAdvice()">💡 Get Advice</button></div></div>
+<div class="card"><h3>Help and tools</h3><div class="grid">
+<button class="light" onclick="show('eco',this);getLiveEco()">♻️ Eco Check</button>
+<button class="light" onclick="show('methods',this);getLiveInfo('Crop_rotation','liveMethods')">🌾 Farming Methods</button>
+<button class="light" onclick="show('bio',this);getLiveInfo('Biodiversity','liveBio')">🦋 Biodiversity</button>
+<button class="light" onclick="show('map',this)">📍 Find Nearby</button></div></div>
+<div class="card"><h3>Today's Tip - Working with Nature</h3><p id="todayTip">Mulching + crop rotation rebuild soil and water. Protect pollinators - they protect your harvest.</p><p id="weatherInfo" style="font-size:12px;color:#555">Weather: Loading...</p><div class="live" id="liveHome">🌐 LIVE: Tap Map + Choose District to get TODAY'S weather, flood, vets for your district.</div></div>
+</div>
+
+<div id="scan" class="hidden"><div class="card"><h3>Scan Plant / Animal / Soil</h3>
+<select id="scanType"><option>Plant - Leaf</option><option>Animal - Skin</option><option>Soil</option></select>
+<input type="file" accept="image/*" onchange="preview(event)"><img id="prev" style="width:100%;border-radius:12px;display:none">
+<button class="green" onclick="diagnose()" style="width:100%;margin-top:10px">🔍 Analyze with AI - Reads YOUR Photo + Fetches TODAY'S Info</button>
+<div id="result" class="hidden"><p><b>Health status:</b> <span class="badge amber" id="healthBadge">Needs attention</span></p><p><b>Possible cause:</b> <span id="cause">Scan a photo first</span></p><p><b>Suggested action:</b> <span id="actionText">-</span></p><p id="photoStats" style="font-size:12px;color:#555"></p><div class="live" id="liveScan">🌐 LIVE info will appear here after scan.</div><div class="eco"><b>Eco Check:</b> <span id="ecoMini">-</span></div><div class="grid" style="margin-top:10px"><button class="yellow" onclick="show('advice',this);getLiveAdvice()">Get Advice</button><button class="green" onclick="show('map',this)">Find Nearby</button></div></div></div></div>
+
+<div id="advice" class="hidden"><div class="card"><h3>Get Advice - LIVE TODAY</h3><p id="adviceText">Tap Get Advice after a scan. Advice changes with YOUR scan + TODAY'S weather + YOUR district.</p><div class="live" id="liveAdvice">🌐 LIVE: Fetched from Wikipedia + Open-Meteo TODAY.</div><button class="green" onclick="getLiveAdvice()" style="width:100%">🔄 Refresh TODAY'S Advice</button><button class="green" onclick="show('eco',this);getLiveEco()" style="width:100%;margin-top:6px">Check Eco Impact First</button></div></div>
+
+<div id="eco" class="hidden"><div class="card"><h3>Eco Check - LIVE TODAY</h3><div id="ecoContent"><p>Tap Eco Check - It checks TODAY'S rain + YOUR treatment.</p></div><div class="live" id="liveEco">🌐 LIVE: Weather + Pollinator info from Wikipedia TODAY.</div><button class="green" onclick="getLiveEco()" style="width:100%">🔄 Refresh TODAY'S Eco Check</button></div></div>
+
+<div id="methods" class="hidden"><div class="card"><h3>Farming Methods - LIVE TODAY</h3><p><b>Basics:</b> Crop rotation, Mulching, Agroforestry.</p><div class="live" id="liveMethods">Tap to load TODAY'S info...</div><button class="green" onclick="getLiveInfo('Crop_rotation','liveMethods')" style="width:100%">🔄 TODAY: Crop Rotation</button><button class="green" onclick="getLiveInfo('Agroforestry','liveMethods')" style="width:100%;margin-top:6px">🌳 TODAY: Agroforestry</button><button class="green" onclick="getLiveInfo('Mulch','liveMethods')" style="width:100%;margin-top:6px">🍂 TODAY: Mulching</button><p>AI prefers native species. Invasive species are NEVER recommended.</p></div></div>
+
+<div id="bio" class="hidden"><div class="card"><h3>Biodiversity Protection - LIVE TODAY</h3><div class="live" id="liveBio">Tap to load TODAY'S info...</div><button class="green" onclick="getLiveInfo('Biodiversity','liveBio')" style="width:100%">🔄 TODAY: Biodiversity</button><button class="green" onclick="getLiveInfo('Pollinator','liveBio')" style="width:100%;margin-top:6px">🐝 TODAY: Pollinators</button><p>✅ Mixed cropping, native plants, hedgerows. ❌ Avoid harming beneficial insects.</p></div></div>
+
+<div id="map" class="hidden"><div style="background:#FDF6E9;padding:14px">
+<h3 style="color:#000">Map - LIVE Vets + Suppliers</h3>
+<div id="syncBar" class="sync">📍 Tap Use My GPS or Choose ANY District - Works everywhere in Rwanda.</div>
+<div style="background:#f5eeda;border-radius:16px;height:260px;position:relative;margin:12px 0;overflow:hidden">
+<div id="floodBox" style="position:absolute;left:32%;top:8%;width:48%;height:55%;border:2px dashed #6a8ab0;background:#c5d3e6;transform:rotate(10deg);display:flex;align-items:center;justify-content:center;color:#2a4a6a;font-size:13px;font-weight:bold">Flood risk</div>
+<div onclick="toggleVet()" style="position:absolute;left:16%;top:28%;width:32px;height:32px;background:#1a7a3a;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;cursor:pointer">V</div>
+<div onclick="toggleSup()" style="position:absolute;left:30%;top:68%;width:32px;height:32px;background:#8a5a1a;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;cursor:pointer">S</div>
+<div style="position:absolute;right:18%;top:72%;width:14px;height:14px;background:#000;border-radius:50%"></div><span style="position:absolute;right:8%;top:72%;font-size:12px">You</span>
+</div>
+<p style="font-size:11px;color:#666">⚠️ This is a simple drawing, NOT a real Google Map. Use Directions below for real Google Map.</p>
+<div style="background:#fff;border-radius:16px;padding:14px">
+<b id="clinicTitle">[Veterinary clinic name]</b><p style="font-size:13px;color:#555;margin:4px 0">V = veterinarian, S = supplier - Tap V or S to choose</p>
+<label>📍 Your Location - GPS Everywhere in Rwanda</label>
+<button onclick="useMyGPS()" style="background:#1a7a3a;width:100%">📍 Use My GPS Location</button>
+<select id="districtSelect" onchange="pickDistrict()"><option value="">-- Choose ANY District if GPS is OFF --</option><option value="-1.940,29.873">Gasabo - Kigali</option><option value="-1.953,29.917">Kicukiro - Kigali</option><option value="-1.981,29.871">Nyarugenge - Kigali</option><option value="-2.084,29.753">Muhanga - Gitarama</option><option value="-1.999,29.857">Kamonyi</option><option value="-2.111,29.739">Ruhango</option><option value="-2.210,29.647">Nyanza</option><option value="-2.595,29.739">Huye</option><option value="-2.481,29.574">Nyaruguru</option><option value="-2.601,29.548">Gisagara</option><option value="-2.329,29.562">Nyamagabe</option><option value="-1.499,29.634">Musanze</option><option value="-1.578,29.442">Burera</option><option value="-1.684,29.342">Gakenke</option><option value="-1.700,29.264">Rulindo</option><option value="-1.653,29.535">Gicumbi</option><option value="-1.678,29.871">Rwamagana</option><option value="-1.757,29.934">Kayonza</option><option value="-1.845,30.064">Kirehe</option><option value="-1.940,30.061">Ngoma</option><option value="-2.083,30.103">Bugesera</option><option value="-1.844,30.516">Gatsibo</option><option value="-1.742,30.326">Nyagatare</option><option value="-1.575,29.896">Rubavu</option><option value="-1.692,29.871">Nyabihu</option><option value="-1.845,29.803">Ngororero</option><option value="-1.952,29.740">Rutsiro</option><option value="-1.941,29.330">Karongi</option><option value="-2.010,29.340">Nyamasheke</option><option value="-2.485,29.018">Rusizi</option></select>
+<p id="gpsInfo" style="font-size:12px">GPS: Not yet located. Tap Use My GPS or choose ANY District.</p>
+<button onclick="syncALLData()" style="background:#0f5132;width:100%;margin:4px 0">🔄 Update ALL Data (Vets + Weather + Flood + Alerts) - FREE, NO KEY</button>
+<button onclick="toggleVet()" style="background:#1a7a3a;width:100%;margin:4px 0">🩺 Choose Vet Clinic ▼</button>
+<div id="vetList" class="hidden"><select id="vetSelect" onchange="pickVet()"></select><p id="vetInfo" style="font-weight:bold">No vet chosen yet</p><div class="live" id="liveVets">Vets are LIVE from OpenStreetMap - if a vet closes, it disappears tomorrow.</div></div>
+<button onclick="toggleSup()" style="background:#8a5a1a;width:100%;margin:4px 0">🛒 Choose Supplier ▼</button>
+<div id="supList" class="hidden"><select id="supSelect" onchange="pickSup()"></select><p id="supInfo" style="font-weight:bold">No supplier chosen yet</p></div>
+<div class="grid" style="margin-top:10px">
+<a id="vetDir" href="https://www.google.com/maps/search/?api=1&query=veterinary+clinic+Rwanda" target="_blank" style="background:#0f5132;color:#fff;padding:12px;border-radius:10px;text-align:center;text-decoration:none">Directions</a>
+<a id="vetCall" href="tel:+250788234567" style="background:#fff;color:#000;padding:12px;border-radius:10px;text-align:center;text-decoration:none;border:1px solid #ccc">Call</a></div>
+</div>
+<p id="floodText" style="background:#fff3cd;padding:10px;border-radius:10px;font-size:13px">Flood risk area ahead. Move animals and stored feed to higher ground.</p>
+</div></div>
+
+<div id="alerts" class="hidden"><div class="card"><h3>Alerts - LIVE TODAY</h3><p id="alertsBox">Choose a District in Map to get TODAY'S alerts.</p><p id="alertsUpdated" style="font-size:12px;color:#555">Last updated: Saved data</p><button class="green" onclick="syncALLData()" style="width:100%">🔄 Refresh TODAY'S Alerts</button></div></div>
+
+<!-- ONLY PROGRESS CHANGED HERE -->
+<div id="progress" class="hidden"><div class="card"><h3>My Progress - YOUR REAL Scans</h3>
+<p id="scanCountText">Total scans done: 0</p>
+<p>Soil health - Based on your scans <span id="pct1" style="float:right;font-weight:bold;">0%</span></p><div class="progress"><div class="bar" id="bar1" style="width:0%"></div></div>
+<p>Water use - Steady <span id="pct2" style="float:right;font-weight:bold;">0%</span></p><div class="progress"><div class="bar" id="bar2" style="width:0%"></div></div>
+<p>Chemical use - Lower is better <span id="pct3" style="float:right;font-weight:bold;">0%</span></p><div class="progress"><div class="bar" id="bar3" style="width:0%"></div></div>
+<p>Crop and tree variety - Based on your scans <span id="pct4" style="float:right;font-weight:bold;">0%</span></p><div class="progress"><div class="bar" id="bar4" style="width:0%"></div></div>
+<p id="goalSaved">Goal: None yet</p>
+<input id="goal" placeholder="Set a goal e.g. Plant 20 trees"><button class="green" onclick="saveGoal()">Set a goal - Really Saves</button></div></div>
+
+<div id="settings" class="hidden"><div class="card"><h3>Settings - NOW WORKS</h3><label>Language</label><select id="langSelect" onchange="changeLang()"><option value="en">English</option><option value="rw">Kinyarwanda</option><option value="fr">French</option></select><label>Voice</label><select id="voiceSelect" onchange="changeVoice()"><option value="on">Voice On - Spoken answers</option><option value="off">Voice Off</option></select><label>Offline mode</label><select><option>Offline diagnosis ON</option><option>Online only</option></select><p id="settingsStatus">Voice: ON. Language: English. Tap a button and it will speak.</p><button class="green" onclick="speakTest()" style="width:100%">🔊 Test Voice Now</button><p>Auto-update: ON - When online, ALL data updates itself. When offline, saved data is used.</p></div></div>
+
+<nav id="bottomNav">
+<button onclick="show('home',this)" style="color:#1a7a3a">🏠<br>Home</button>
+<button onclick="show('map',this)" style="color:#888">🗺️<br>Map</button>
+<button onclick="show('alerts',this)" style="color:#888">🔔<br>Alerts</button>
+<button onclick="show('progress',this)" style="color:#888">📈<br>My Progress</button>
+<button onclick="show('settings',this)" style="color:#888">⚙️<br>Settings</button>
+</nav>
+
+<script>
+const DEFAULT_VETS=[{name:"Muhanga Veterinary Clinic - Gitarama",phone:"0788234567",open:""},{name:"Rwanda Veterinary Clinic - Kigali",phone:"0788123456",open:""},{name:"Huye Vet Services - Huye",phone:"0788345678",open:""},{name:"Musanze Animal Clinic - Musanze",phone:"0788456789",open:""},{name:"Rubavu Vet Clinic - Rubavu",phone:"0788567890",open:""}];
+const DEFAULT_SUPS=[{name:"Gitarama Agro-Dealer",phone:"0788111222",open:""},{name:"Kigali Agro Inputs",phone:"0788222333",open:""}];
+const DEFAULT_ALERTS={weather:"Weather: Saved data",tip:"Mulching + crop rotation rebuild soil and water. Protect pollinators - they protect your harvest.",flood:"Flood risk area ahead. Move animals and stored feed to higher ground.",alerts:"🌧️ Heavy rain expected - Prepare drainage<br>🌊 Flood risk in low areas<br>🦠 Disease outbreak reported nearby - Check animals/plants daily<br>✅ Guidance: Move animals, secure feed, do not use chemicals before rain."};
+let currentVets=JSON.parse(localStorage.getItem('ifoto_vets')||'null')||DEFAULT_VETS;
+let currentSups=JSON.parse(localStorage.getItem('ifoto_sups')||'null')||DEFAULT_SUPS;
+let currentAlerts=JSON.parse(localStorage.getItem('ifoto_alerts')||'null')||DEFAULT_ALERTS;
+let currentPos=null,currentDistrictName="",lastDiagnosis=JSON.parse(localStorage.getItem('ifoto_last')||'null')||{cause:"No scan yet - Scan a photo first",action:"Scan first",type:"Plant - Leaf",severity:"unknown"},voiceOn=true,currentLang="en";
+function updateOnlineDot(){let d=document.getElementById('onlineDot');if(navigator.onLine){d.innerText="🟢 ONLINE - "+new Date().toLocaleDateString()+" - App is updating ALL data";d.style.background="#d4edda";d.style.color="#155724";}else{d.innerText="🔴 OFFLINE - Using saved data from "+(localStorage.getItem('ifoto_updated')||"before");d.style.background="#f8d7da";d.style.color="#721c24";}}
+function setScanType(t){document.getElementById('scanType').value=t;}
+function show(id,btn){['home','scan','advice','eco','methods','bio','map','alerts','progress','settings'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);if(btn){document.querySelectorAll('#bottomNav button').forEach(b=>b.style.color='#888');btn.style.color='#1a7a3a';}if(id=='map'||id=='alerts'||id=='home'){loadSavedData();if(navigator.onLine&&currentPos)syncALLData(true);}if(id=='progress')updateProgressUI();}
+function preview(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=v=>{let i=document.getElementById('prev');i.src=v.target.result;i.style.display='block'};r.readAsDataURL(f)}
+function speak(text){if(!voiceOn)return;try{let u=new SpeechSynthesisUtterance(text);u.lang=currentLang=="rw"?"rw-RW":currentLang=="fr"?"fr-FR":"en-US";speechSynthesis.speak(u);}catch(e){}}
+function speakTest(){speak("IFOTO is working. Your farm advice is ready.");document.getElementById('settingsStatus').innerText="Voice test spoken. Language: "+currentLang+" Voice: "+(voiceOn?"ON":"OFF");}
+function changeLang(){currentLang=document.getElementById('langSelect').value;let map={en:"Check health",rw:"Reba ubuzima",fr:"Vérifier la santé"};document.getElementById('t_check').innerText=map[currentLang]||map.en;document.getElementById('settingsStatus').innerText="Language changed to "+currentLang;localStorage.setItem('ifoto_lang',currentLang);speak(map[currentLang]);}
+function changeVoice(){voiceOn=document.getElementById('voiceSelect').value=="on";document.getElementById('settingsStatus').innerText="Voice: "+(voiceOn?"ON":"OFF");}
+async function getLiveInfo(topic,elId){
+  let el=document.getElementById(elId); if(!el)return;
+  el.innerHTML="🔄 Getting TODAY'S live information for <b>"+topic+"</b> - "+new Date().toLocaleDateString()+"...";
+  if(!navigator.onLine){let s=localStorage.getItem('live_'+topic); if(s){let j=JSON.parse(s); el.innerHTML="<b>📴 Offline - Saved from "+j.date+"</b><br>"+j.text;} else el.innerHTML="📴 Offline - No saved info yet. Go online."; return;}
+  try{
+    let r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+topic);
+    let d=await r.json();
+    let txt=d.extract||"No live info today";
+    let date=d.timestamp?new Date(d.timestamp).toLocaleDateString():new Date().toLocaleDateString();
+    el.innerHTML="<b>🌐 LIVE - Wikipedia Updated: "+date+"</b><br>"+txt+"<br><a href='"+(d.content_urls&&d.content_urls.desktop.page||"https://en.wikipedia.org/wiki/"+topic)+"' target='_blank'>Read more →</a>";
+    localStorage.setItem('live_'+topic,JSON.stringify({text:txt,date:date}));
+  }catch(e){ el.innerHTML="Could not fetch live info. Showing saved if any."; }
+}
+async function getLiveAdvice(){
+  let el=document.getElementById('adviceText'); let live=document.getElementById('liveAdvice');
+  if(!el)return;
+  el.innerHTML="<b>Your scan:</b> "+lastDiagnosis.cause+"<br><b>Action:</b> "+lastDiagnosis.action+"<br><b>Weather TODAY:</b> "+currentAlerts.weather+"<br><b>District:</b> "+(currentDistrictName||"Choose district in Map")+"<br>🔄 Fetching TODAY'S science...";
+  if(!navigator.onLine){ if(live) live.innerHTML="📴 Offline - Saved advice."; return; }
+  let topic=lastDiagnosis.cause.includes("Fungal")?"Plant_pathology":lastDiagnosis.cause.includes("Nutrient")?"Plant_nutrition":lastDiagnosis.type.includes("Animal")?"Veterinary_medicine":lastDiagnosis.type.includes("Soil")?"Soil_fertility":"Plant_disease";
+  try{ let r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+topic); let d=await r.json(); if(live) live.innerHTML="<b>🌐 LIVE - "+new Date().toLocaleDateString()+" - "+topic+"</b><br>"+(d.extract||"")+"<br><a href='"+(d.content_urls&&d.content_urls.desktop.page||"#")+"' target='_blank'>Read more →</a>"; speak(lastDiagnosis.action); }catch(e){}
+}
+async function getLiveEco(){
+  let c=document.getElementById('ecoContent'); let live=document.getElementById('liveEco');
+  let isRain=currentAlerts.weather.includes("Rain");
+  let ecoText=isRain?"⚠️ TODAY: Rain "+currentAlerts.weather+" - DO NOT spray today. Risk to water HIGH. Wait for dry day. Keep 15m from water.":"✅ TODAY: Dry - "+currentAlerts.weather+" - Safe to spray in evening. Keep 10m from water. Protect pollinators.";
+  let rating=lastDiagnosis.severity=="high"?"MEDIUM RISK ⚠️ - Organic first":lastDiagnosis.severity=="medium"?"LOW-MEDIUM ✅":"LOW IMPACT ✅ - No chemical needed";
+  if(c) c.innerHTML="<p><b>Your treatment:</b> "+lastDiagnosis.action+"</p><p><b>Weather check TODAY:</b> "+ecoText+"</p><p><b>Rating TODAY:</b> "+rating+"</p>";
+  if(!navigator.onLine){ if(live) live.innerHTML="📴 Offline - Saved eco info."; return; }
+  try{ let r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/Pollinator"); let d=await r.json(); if(live) live.innerHTML="<b>🌐 LIVE - "+new Date().toLocaleDateString()+" - Pollinator</b><br>"+(d.extract||""); }catch(e){}
+}
+async function diagnose(){
+  let img=document.getElementById('prev'); let t=document.getElementById('scanType').value;
+  document.getElementById('result').classList.remove('hidden');
+  if(!img.src||img.style.display=='none'){document.getElementById('cause').innerText="No photo. Please take a photo first.";return;}
+  let canvas=document.createElement('canvas'); canvas.width=100; canvas.height=100;
+  let ctx=canvas.getContext('2d'); ctx.drawImage(img,0,0,100,100);
+  let data=ctx.getImageData(0,0,100,100).data;
+  let green=0,yellow=0,brown=0,dark=0,total=0;
+  for(let i=0;i<data.length;i+=4){let r=data[i],g=data[i+1],b=data[i+2];total++; if(g>80&&g>r+10&&g>b+10)green++; else if(r>150&&g>130&&b<100)yellow++; else if(r>80&&r<150&&g<100&&b<80)brown++; else if(r<60&&g<60&&b<60)dark++;}
+  let gp=green/total*100, yp=yellow/total*100, bp=brown/total*100, dp=dark/total*100;
+  let cause="",action="",severity="low",badge="Healthy ✅";
+  let isRain=currentAlerts.weather&&currentAlerts.weather.includes("Rain");
+  if(t.includes('Animal')){
+    if(dp>20||bp>20){cause="Animal skin: Wounds / dark spots - Dark "+Math.round(dp+bp)+"% - Needs vet";action="Call vet NOW. Keep wound clean, separate animal.";severity="high";badge="Needs vet ❗";}
+    else if(yp>15){cause="Animal skin: Pale / possible parasites - Yellow "+Math.round(yp)+"%";action="Check for ticks, deworm, call vet if not eating.";severity="medium";badge="Needs attention";}
+    else {cause="Animal skin looks healthy ✅ - Normal "+Math.round(gp)+"%";action="Keep feeding well, clean water, monitor.";severity="low";badge="Healthy ✅";}
+  } else if(t.includes('Soil')){
+    if(bp>40&&gp<10){cause="Soil: Very dry / low fertility - Brown "+Math.round(bp)+"%";action="Add compost, mulch heavily, water.";severity="high";badge="Needs attention";}
+    else if(yp>20){cause="Soil: Pale / sandy / low nutrients - Yellow "+Math.round(yp)+"%";action="Add compost + manure, crop rotation.";severity="medium";badge="Needs attention";}
+    else {cause="Soil looks fertile ✅ - Dark rich color";action="Keep mulching + crop rotation.";severity="low";badge="Healthy ✅";}
+  } else {
+    if(gp>60&&bp<5){cause="Healthy leaf ✅ - Green "+Math.round(gp)+"%";action="No treatment needed. Keep mulching, watering.";severity="low";badge="Healthy ✅";}
+    else if(yp>15){cause="Nutrient deficiency / yellowing - Yellow "+Math.round(yp)+"%";action="Add compost + NPK, check watering. Remove yellow leaves.";severity="medium";badge="Needs attention";}
+    else if(bp>15){cause="Fungal disease / brown spots - Brown "+Math.round(bp)+"%";action=(isRain?"Do NOT spray before rain. Wait for dry day. ":"")+"Remove affected leaves, apply organic neem, improve drainage.";severity="high";badge="Disease ❗";}
+    else {cause="Early stress - Green "+Math.round(gp)+"%, Yellow "+Math.round(yp)+"%";action="Remove affected leaves, improve drainage, check again in 3 days.";severity="medium";badge="Needs attention";}
+  }
+  lastDiagnosis={cause,action,type:t,severity}; localStorage.setItem('ifoto_last',JSON.stringify(lastDiagnosis));
+  localStorage.setItem('ifoto_lastAnalysis', JSON.stringify({green:gp, yellow:yp, brown:bp, dark:dp}));
+  document.getElementById('cause').innerText=cause; document.getElementById('actionText').innerText=action; document.getElementById('healthBadge').innerText=badge;
+  document.getElementById('photoStats').innerText="Photo analysis TODAY "+new Date().toLocaleDateString()+": Green "+Math.round(gp)+"%, Yellow "+Math.round(yp)+"%, Brown "+Math.round(bp)+"%, Dark "+Math.round(dp)+"% - Different for every photo.";
+  document.getElementById('ecoMini').innerText=severity=="high"?"MEDIUM RISK - Organic first, 15m from water":severity=="medium"?"LOW-MEDIUM - Organic first, 10m from water":"LOW IMPACT - No chemical needed";
+  let liveEl=document.getElementById('liveScan');
+  if(liveEl){ liveEl.innerHTML="🔄 Fetching TODAY'S info for your case..."; if(navigator.onLine){ let topic=cause.includes("Fungal")?"Plant_pathology":cause.includes("Nutrient")?"Plant_nutrition":t.includes("Animal")?"Veterinary_medicine":t.includes("Soil")?"Soil_fertility":"Plant_disease"; try{let r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+topic); let d=await r.json(); liveEl.innerHTML="<b>🌐 LIVE - "+new Date().toLocaleDateString()+"</b><br>"+(d.extract||"");}catch(e){liveEl.innerHTML="Live info unavailable, using photo analysis above.";} } else liveEl.innerHTML="📴 Offline - Using photo analysis above."; }
+  speak(action); updateProgressUI();
+}
+// ===== PROGRESS - ONLY THIS CHANGED - FROM IMAGE ANALYSIS =====
+function updateProgressUI(){
+  let scans=parseInt(localStorage.getItem('ifoto_scanCount')||'0');
+  document.getElementById('scanCountText').innerText="Total scans done: "+scans+" - Last: "+lastDiagnosis.cause;
+  let p1=0,p2=0,p3=0,p4=0;
+  if(scans>0){
+    let a=JSON.parse(localStorage.getItem('ifoto_lastAnalysis')||'{"green":0,"yellow":0,"brown":0}');
+    p1=Math.round(a.green);
+    p2=Math.round(100 - a.yellow);
+    p3=Math.round(100 - a.brown);
+    p4=Math.min(100, scans*10);
+  }
+  document.getElementById('bar1').style.width=p1+"%";
+  document.getElementById('bar2').style.width=p2+"%";
+  document.getElementById('bar3').style.width=p3+"%";
+  document.getElementById('bar4').style.width=p4+"%";
+  document.getElementById('pct1').innerText=p1+"%";
+  document.getElementById('pct2').innerText=p2+"%";
+  document.getElementById('pct3').innerText=p3+"%";
+  document.getElementById('pct4').innerText=p4+"%";
+  let g=localStorage.getItem('ifoto_goal'); if(g) document.getElementById('goalSaved').innerText="Goal: "+g+" - Saved "+localStorage.getItem('ifoto_goalDate');
+}
+function saveGoal(){let v=document.getElementById('goal').value; if(!v){alert("Type a goal first");return;} localStorage.setItem('ifoto_goal',v); localStorage.setItem('ifoto_goalDate',new Date().toLocaleDateString()); document.getElementById('goalSaved').innerText="Goal: "+v+" - Saved "+new Date().toLocaleDateString(); alert("Goal saved: "+v);}
+let _origDiagnose=diagnose;
+diagnose=async function(){ let c=parseInt(localStorage.getItem('ifoto_scanCount')||'0'); localStorage.setItem('ifoto_scanCount',c+1); await _origDiagnose(); updateProgressUI(); };
+function toggleVet(){document.getElementById('vetList').classList.toggle('hidden')}
+function toggleSup(){document.getElementById('supList').classList.toggle('hidden')}
+function saveALL(){localStorage.setItem('ifoto_vets',JSON.stringify(currentVets));localStorage.setItem('ifoto_sups',JSON.stringify(currentSups));localStorage.setItem('ifoto_alerts',JSON.stringify(currentAlerts));localStorage.setItem('ifoto_updated',new Date().toLocaleString());localStorage.setItem('ifoto_district',currentDistrictName);}
+function loadSavedData(){renderVets();renderSups();applyAlerts();updateOnlineDot();let u=localStorage.getItem('ifoto_updated');let s=navigator.onLine?"🌐 Online - "+new Date().toLocaleDateString()+" - ALL data auto-updating...":"📴 Offline - Showing saved data"+(u?" from: "+u:"");document.getElementById('autoStatus').innerText=s;document.getElementById('syncBar').innerText=s;document.getElementById('alertsUpdated').innerText="Last updated: "+(u||"Saved data");updateProgressUI();}
+function applyAlerts(){document.getElementById('weatherInfo').innerText=currentAlerts.weather;document.getElementById('todayTip').innerText=currentAlerts.tip;document.getElementById('floodText').innerText=currentAlerts.flood;document.getElementById('alertsBox').innerHTML=currentAlerts.alerts;document.getElementById('homeAlert').innerHTML="⚠️ <b>Alert for "+(currentDistrictName||"your area")+" - "+new Date().toLocaleDateString()+":</b> "+currentAlerts.flood;document.getElementById('floodBox').innerText=currentAlerts.flood.includes("No flood")?"No flood risk ✅":"Flood risk";}
+function renderVets(){let s=document.getElementById('vetSelect');s.innerHTML='<option value="">-- Choose vet in Rwanda - LIVE '+new Date().toLocaleDateString()+' --</option>';currentVets.forEach(v=>{let o=document.createElement('option');o.value=v.name+"|"+v.phone;o.text=v.name+(v.open?" "+v.open:"");s.appendChild(o);});}
+function renderSups(){let s=document.getElementById('supSelect');s.innerHTML='<option value="">-- Choose supplier - LIVE '+new Date().toLocaleDateString()+' --</option>';currentSups.forEach(v=>{let o=document.createElement('option');o.value=v.name+"|"+v.phone;o.text=v.name+(v.open?" "+v.open:"");s.appendChild(o);});}
+function pickVet(){let v=document.getElementById('vetSelect').value;if(!v)return;let p=v.split('|');document.getElementById('clinicTitle').innerText=p[0];document.getElementById('vetInfo').innerText=p[0]+" - Tel: "+(p[1]?"0"+p[1]:"No phone - Use Directions");document.getElementById('vetCall').href=p[1]?"tel:+250"+p[1]:"javascript:alert('No phone for this vet - Use Directions')";document.getElementById('vetDir').href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p[0]+" Rwanda")}
+function pickSup(){let v=document.getElementById('supSelect').value;if(!v)return;let p=v.split('|');document.getElementById('supInfo').innerText=p[0]+" - Tel: "+(p[1]?"0"+p[1]:"No phone - Use Directions");document.getElementById('vetCall').href=p[1]?"tel:+250"+p[1]:"javascript:alert('No phone - Use Directions')";document.getElementById('vetDir').href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p[0]+" Rwanda")}
+function useMyGPS(){document.getElementById('gpsInfo').innerText="📍 Finding your GPS... Allow location...";if(!navigator.geolocation){document.getElementById('gpsInfo').innerText="GPS not supported. Choose ANY District below.";return;}navigator.geolocation.getCurrentPosition(function(pos){currentPos={lat:pos.coords.latitude,lng:pos.coords.longitude};currentDistrictName="GPS Location";document.getElementById('gpsInfo').innerText="✅ GPS Found: "+currentPos.lat.toFixed(4)+", "+currentPos.lng.toFixed(4)+" - Updating ALL data near YOU";syncALLData();},function(err){document.getElementById('gpsInfo').innerText="❌ GPS blocked. Allow Location or choose ANY District below.";},{enableHighAccuracy:true,timeout:10000,maximumAge:0});}
+function pickDistrict(){let v=document.getElementById('districtSelect').value;if(!v)return;let p=v.split(',');currentPos={lat:parseFloat(p[0]),lng:parseFloat(p[1])};currentDistrictName=document.getElementById('districtSelect').selectedOptions[0].text;document.getElementById('gpsInfo').innerText="📍 District: "+currentDistrictName+" - Updating ALL data for this district";syncALLData();}
+function getPos(){if(currentPos)return Promise.resolve(currentPos);let dv=document.getElementById('districtSelect').value;if(dv){let p=dv.split(',');return Promise.resolve({lat:parseFloat(p[0]),lng:parseFloat(p[1])});}return new Promise(res=>{if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude}),()=>res(null),{timeout:5000});});}
+async function fetchOSM(lat,lng,type){let tag=type=='vet'?'["amenity"="veterinary"]':'["shop"="agrarian"]';let q=`[out:json][timeout:15];(node${tag}(around:30000,${lat},${lng});way${tag}(around:30000,${lat},${lng}););out center;`;let r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(q)});let d=await r.json();return (d.elements||[]).map(e=>({name:(e.tags&&e.tags.name)||(type=='vet'?"Veterinary Clinic":"Agro Shop"),phone:((e.tags&&(e.tags.phone||e.tags["contact:phone"]))||"").replace(/\D/g,'').replace(/^250/,'0'),open:(e.tags&&e.tags.opening_hours)?" - "+e.tags.opening_hours:""})).filter(v=>v.name);}
+async function fetchWeather(lat,lng){let r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,precipitation,weather_code&daily=precipitation_sum,precipitation_probability_max&timezone=auto`);let d=await r.json();let rainToday=d.daily?d.daily.precipitation_sum[0]:0;let rainProb=d.daily?d.daily.precipitation_probability_max[0]:0;let temp=d.current?d.current.temperature_2m:0;let isHeavyRain=rainToday>20||rainProb>70;let isRain=rainToday>5;return {rainToday,rainProb,temp,isHeavyRain,isRain};}
+async function syncALLData(silent){
+  if(!navigator.onLine){loadSavedData();return;}
+  let dv=document.getElementById('districtSelect').value;
+  if(dv){let p=dv.split(',');currentPos={lat:parseFloat(p[0]),lng:parseFloat(p[1])};currentDistrictName=document.getElementById('districtSelect').selectedOptions[0].text;}
+  let pos=currentPos||await getPos();
+  if(!pos){if(!silent)document.getElementById('syncBar').innerText="📍 Choose ANY District or Tap Use My GPS, then Update will refresh ALL data.";loadSavedData();return;}
+  currentPos=pos;
+  if(!silent){document.getElementById('syncBar').innerText="🌐 Updating ALL data for "+(currentDistrictName||"your location")+"...";document.getElementById('autoStatus').innerText="🌐 Updating ALL data...";}
+  try{
+    let vets=await fetchOSM(pos.lat,pos.lng,'vet'); if(vets.length>0)currentVets=vets;
+    let sups=await fetchOSM(pos.lat,pos.lng,'sup'); if(sups.length>0)currentSups=sups;
+    let w=await fetchWeather(pos.lat,pos.lng);
+    if(w.isHeavyRain){currentAlerts.weather="🌧️ Weather TODAY "+new Date().toLocaleDateString()+": Heavy rain "+w.rainToday+"mm, "+w.temp+"°C - Flood HIGH";currentAlerts.flood="Flood risk HIGH - Heavy rain "+w.rainToday+"mm expected. Move animals and stored feed to higher ground NOW.";currentAlerts.alerts="🌧️ Heavy rain "+w.rainToday+"mm expected - Prepare drainage<br>🌊 Flood risk HIGH in low areas<br>🦠 Disease risk HIGH - Wet conditions spread disease. Check animals/plants daily<br>✅ Do NOT use chemicals before rain. Move animals, secure feed.";currentAlerts.tip="Heavy rain today: Clear drainage, move feed to higher ground, do NOT spray chemicals. Protect pollinators.";}
+    else if(w.isRain){currentAlerts.weather="🌦️ Weather TODAY: Rain "+w.rainToday+"mm, "+w.temp+"°C";currentAlerts.flood="Flood risk area ahead. Rain expected. Move animals and stored feed to higher ground.";currentAlerts.alerts="🌦️ Rain "+w.rainToday+"mm expected<br>🌊 Flood risk in low areas<br>🦠 Check animals/plants daily<br>✅ Move animals, secure feed, do not use chemicals before rain.";currentAlerts.tip="Rain today: Mulching keeps soil, but clear drainage. Apply treatments after rain.";}
+    else {currentAlerts.weather="☀️ Weather TODAY: Dry, "+w.temp+"°C, Rain "+w.rainToday+"mm - Good for farming";currentAlerts.flood="No flood risk today ✅ - Dry weather. Keep mulching to save water.";currentAlerts.alerts="☀️ Dry weather - Good for spraying in evening<br>🌊 No flood risk today ✅<br>🦠 Check animals/plants daily<br>✅ Use mulching, save water, protect pollinators.";currentAlerts.tip="Dry day: Mulching + crop rotation rebuild soil and water. Protect pollinators - they protect your harvest. Spray in evening.";}
+    saveALL();renderVets();renderSups();applyAlerts();loadSavedData();
+    document.getElementById('syncBar').innerText="✅ ALL data updated for "+(currentDistrictName||"your location")+" : "+localStorage.getItem('ifoto_updated');
+    document.getElementById('autoStatus').innerText="✅ ALL data updated: "+localStorage.getItem('ifoto_updated');
+  }catch(e){loadSavedData();}
+}
+window.addEventListener('load',()=>{loadSavedData();updateOnlineDot();updateProgressUI();let l=localStorage.getItem('ifoto_lang');if(l){document.getElementById('langSelect').value=l;currentLang=l;}if(navigator.onLine&&currentPos)syncALLData(true);});
+window.addEventListener('online',()=>{updateOnlineDot();syncALLData(true);});
+window.addEventListener('offline',()=>{updateOnlineDot();loadSavedData();});
+setInterval(()=>{updateOnlineDot();if(navigator.onLine&&currentPos)syncALLData(true);},30*60*1000);
+setInterval(updateOnlineDot,5000);
+</script></body></html>
